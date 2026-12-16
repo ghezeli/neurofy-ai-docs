@@ -1,0 +1,241 @@
+شناسه,نوع آیتم,Definition Type,حوزه,نام,شرح,وابستگی یا استفاده مجدد,منبع CSV,وضعیت
+API-DEVICE-001,Atomic,api-test,Device Lifecycle,ایجاد Device,ایجاد Device و بررسی شناسه و وضعیت اولیه,ورودی Company و مشخصات Device,B1:1,پیشنهادی
+API-DEVICE-002,Atomic,api-test,Device Lifecycle,رزرو Device,رزرو Device قابل رزرو و بررسی وضعیت رزرو,API-DEVICE-001,B1:2,پیشنهادی
+API-DEVICE-003,Atomic,api-test,Device Lifecycle,تخصیص Device,تخصیص Device رزروشده به مقصد مجاز,API-DEVICE-002,B1:3,پیشنهادی
+API-DEVICE-004,Atomic,api-test,Device Lifecycle,فعال‌سازی Device,فعال‌کردن Device تخصیص‌یافته,API-DEVICE-003,B1:4,پیشنهادی
+API-DEVICE-005,Atomic,api-test,Device Lifecycle,غیرفعال‌سازی Device,غیرفعال‌کردن Device فعال,API-DEVICE-004,B1:5,پیشنهادی
+API-DEVICE-006,Atomic,api-test,Device Lifecycle,اعتبارسنجی وضعیت Device,مقایسه وضعیت واقعی با وضعیت مورد انتظار,قابل استفاده در تمام مراحل Lifecycle,B1:6,پیشنهادی
+API-DEVICE-007,Atomic,api-test,Device Lifecycle,جلوگیری از عملیات نامعتبر,رد عملیات روی Device با وضعیت نامناسب,ورودی وضعیت و عملیات,B1:1-5,پیشنهادی
+API-DEVICE-008,Atomic,api-test,Device Assignment,تخصیص Device به Asset,تخصیص Device و بررسی پیوند دوطرفه,Asset و Device,B1:18,پیشنهادی
+API-DEVICE-009,Atomic,api-test,Device Assignment,تخصیص Device به Truck Slot,تخصیص Device به Slot خالی کامیون,Truck و Slot و Device,B1:19,پیشنهادی
+API-DEVICE-010,Atomic,api-test,Device Assignment,جلوگیری از Tag تکراری,رد تخصیص Tag از قبل ثبت‌شده,B1:20,پیشنهادی,
+API-DEVICE-011,Atomic,api-test,Device Assignment,جلوگیری از تخصیص به Slot اشغال‌شده,رد تخصیص Device دوم به Slot اشغال‌شده,B1:21,پیشنهادی,
+API-DEVICE-012,Atomic,api-test,Multi-Tenancy,جلوگیری از تخصیص بین Companyها,رد تخصیص Device یک شرکت به Asset شرکت دیگر,دو Company مستقل,B1:22,پیشنهادی
+API-ASSET-001,Atomic,api-test,Asset,ایجاد Restroom Unit,ایجاد Asset و رکورد اختصاصی Restroom Unit,Company و Asset Type,B1:15,پیشنهادی
+API-ASSET-002,Atomic,api-test,Asset,ایجاد Restroom Trailer,ایجاد Asset و رکورد اختصاصی Restroom Trailer,Company و Asset Type,B1:16,پیشنهادی
+API-ASSET-003,Atomic,api-test,Asset,ایجاد Service Truck,ایجاد Asset و رکورد اختصاصی Service Truck,Company و Asset Type,B1:17,پیشنهادی
+API-ASSET-004,Atomic,api-test,Asset,اعتبارسنجی رکورد اختصاصی Asset,بررسی وجود رکورد اختصاصی و پیوند صحیح آن با Asset,API-ASSET-001 تا 003,B1:15-17,پیشنهادی
+API-FW-001,Atomic,api-test,Firmware,دریافت Build Callback,دریافت Callback معتبر و به‌روزرسانی وضعیت Build,ورودی Request ID و Payload,B1:9,پیشنهادی
+API-FW-002,Atomic,api-test,Firmware,دریافت Config Callback,دریافت Callback تنظیمات و ثبت نتیجه روی Device,ورودی Device و Request ID,B1:10,پیشنهادی
+API-FW-003,Atomic,api-test,Firmware,دریافت Firmware Artifact,دریافت Artifact و تطبیق با Build موفق,Build ID,B1:11,پیشنهادی
+API-FW-004,Atomic,api-test,Firmware,ثبت نسخه Firmware نصب‌شده,ثبت نسخه نصب‌شده روی Device,Device و Firmware Version,B1:12,پیشنهادی
+API-FW-005,Atomic,api-test,Firmware,بررسی ترتیب تاریخچه Firmware,بررسی ترتیب نصب نسخه‌های متوالی,API-FW-004,B1:12,پیشنهادی
+API-FW-006,Atomic,api-test,Firmware,Idempotency در Build Callback,ارسال مجدد Callback نباید نتیجه تکراری بسازد,Callback یکسان,B1:13,پیشنهادی
+API-FW-007,Atomic,api-test,Firmware,Idempotency در Config Callback,ارسال مجدد Callback نباید نتیجه تکراری بسازد,Callback یکسان,B1:13,پیشنهادی
+API-FW-008,Atomic,api-test,Firmware,کنترل ترتیب Build Callback,Callback قدیمی نباید وضعیت جدیدتر را عقب ببرد,دو Callback با ترتیب متفاوت,B1:14,پیشنهادی
+API-FW-009,Atomic,api-test,Firmware,کنترل ترتیب Config Callback,Callback قدیمی نباید وضعیت جدیدتر را عقب ببرد,دو Callback با ترتیب متفاوت,B1:14,پیشنهادی
+API-INGEST-001,Atomic,api-test,Device Ingestion,دریافت MQTT Uplink,دریافت پیام معتبر از Broker,Device و Payload,B1:23,پیشنهادی
+API-INGEST-002,Atomic,api-test,Device Ingestion,ثبت Device Log از MQTT,ثبت دقیقاً یک Log برای Uplink معتبر,API-INGEST-001,B1:23,پیشنهادی
+API-INGEST-003,Atomic,api-test,Device Ingestion,شناسایی Device از MQTT Uplink,تطبیق Device شناسایی‌شده با Device مورد انتظار,شناسه Device,B1:24,پیشنهادی
+API-INGEST-004,Atomic,api-test,Device Ingestion,Decode پیام MQTT,مقایسه فیلدهای Decodeشده با خروجی مورد انتظار,Payload و Expected Fields,B1:25,پیشنهادی
+API-INGEST-005,Atomic,api-test,Device Ingestion,دریافت TTN Uplink,دریافت پیام معتبر از TTN,B1:26,پیشنهادی,
+API-INGEST-006,Atomic,api-test,Device Ingestion,ثبت Device Log از TTN,ثبت دقیقاً یک Log برای Uplink معتبر,API-INGEST-005,B1:26,پیشنهادی
+API-INGEST-007,Atomic,api-test,Device Ingestion,شناسایی Device از TTN Uplink,تطبیق Device شناسایی‌شده با Device مورد انتظار,شناسه Device,B1:27,پیشنهادی
+API-INGEST-008,Atomic,api-test,Device Ingestion,Decode پیام TTN,مقایسه فیلدهای Decodeشده با خروجی مورد انتظار,Payload و Expected Fields,B1:28,پیشنهادی
+API-INGEST-009,Atomic,api-test,Device Ingestion,شمارش Batch در MQTT,تطبیق تعداد ورودی و رکوردهای ذخیره‌شده,Batch ID,B1:29,پیشنهادی
+API-INGEST-010,Atomic,api-test,Device Ingestion,شمارش Batch در TTN,تطبیق تعداد ورودی و رکوردهای ذخیره‌شده,Batch ID,B1:30,پیشنهادی
+API-INGEST-011,Atomic,api-test,Device Ingestion,رد Payload بدقالب,ثبت خطا و جلوگیری از پردازش داده نامعتبر,Payload نامعتبر,B1:31,پیشنهادی
+API-INGEST-012,Atomic,api-test,Device Ingestion,رد Device ناشناس,جلوگیری از انتساب پیام Device ناشناس به Device دیگر,شناسه ناشناخته,B1:32,پیشنهادی
+API-INGEST-013,Atomic,api-test,Device Ingestion,جلوگیری از پردازش پیام تکراری,جلوگیری از اثر پردازش مجدد پیام,پیام قبلاً دریافت‌شده,B1:33,پیشنهادی
+API-INGEST-014,Atomic,api-test,Device Ingestion,ثبت خطای Decoder,ثبت خطای Decode و عدم ثبت پردازش موفق,Payload خطادار,B1:34,پیشنهادی
+API-INGEST-015,Atomic,api-test,Device Ingestion,اعتبارسنجی مسیر استاندارد ورود داده,تأیید عبور داده از Broker تا Gateway Engine و Device Log و Decode,مسیر واقعی Ingestion,B1:23-34,پیشنهادی
+API-SERVICE-001,Atomic,api-test,Service Confirmation,تأیید سرویس با nLink,تکمیل Task با Service Read از nLink,Asset و Task و Read,B1:35,پیشنهادی
+API-SERVICE-002,Atomic,api-test,Service Confirmation,تأیید سرویس با bleBeacon,تکمیل Task با Service Read از bleBeacon,Asset و Task و Read,B1:36,پیشنهادی
+API-SERVICE-003,Atomic,api-test,Service Confirmation,ایجاد Extra Service,در نبود Task واجد شرایط، ایجاد Extra Service,Asset و Service Read,B1:37,اصلاح اصطلاح
+API-SERVICE-004,Atomic,api-test,Service Confirmation,انتساب Service Truck,ثبت کامیون منبع Service Read,Truck ID و Read,B1:38,پیشنهادی
+API-SERVICE-005,Atomic,api-test,Service Confirmation,ثبت زمان وقوع Service Read,حفظ زمان وقوع رویداد,Performed On,B1:39,پیشنهادی
+API-SERVICE-006,Atomic,api-test,Service Confirmation,ثبت زمان دریافت Service Read,حفظ زمان دریافت مستقل از زمان وقوع,Received At,"B1:39,42",پیشنهادی
+API-SERVICE-007,Atomic,api-test,Service Confirmation,ثبت عکس Service Confirmation,اتصال عکس به Confirmation مربوط,تصویر Read,B1:40,پیشنهادی
+API-SERVICE-008,Atomic,api-test,Service Confirmation,ثبت Confirmation بدون عکس,ثبت Confirmation بدون پیوند عکس,Read بدون عکس,B1:40,پیشنهادی
+API-SERVICE-009,Atomic,api-test,Service Confirmation,پردازش Service Read دیررس,انتخاب Task بر اساس زمان وقوع و قواعد زمانی,Performed On و Received At,B1:42,پیشنهادی
+API-SERVICE-010,Atomic,api-test,Service Confirmation,انتخاب Task از چند Task روزانه,انتخاب Task واجد شرایط طبق قاعده کسب‌وکار,Asset دارای چند Task,B1:43,پیشنهادی
+API-SERVICE-011,Atomic,api-test,Service Confirmation,جلوگیری از تکمیل هم‌زمان تکراری,جلوگیری از Confirmation تکراری در پردازش هم‌زمان,دو Read هم‌زمان,B1:44,پیشنهادی
+API-SERVICE-012,Atomic,api-test,Service Confirmation,جلوگیری از پردازش مجدد Read,جلوگیری از Confirmation یا Extra Service تکراری,Read تکراری,B1:45,پیشنهادی
+API-MON-001,Atomic,api-test,Asset Monitoring,به‌روزرسانی Restroom Unit با nTrack,به‌روزرسانی فیلدهای مانیتورینگ,Asset و Payload,B1:46,پیشنهادی
+API-MON-002,Atomic,api-test,Asset Monitoring,به‌روزرسانی Restroom Trailer با nTrack,به‌روزرسانی فیلدهای مانیتورینگ,Asset و Payload,B1:47,پیشنهادی
+API-MON-003,Atomic,api-test,Asset Monitoring,ثبت Last Received,ثبت زمان آخرین دریافت پیام,Device و Received At,B1:48,پیشنهادی
+API-MON-004,Atomic,api-test,Asset Monitoring,به‌روزرسانی باتری Truck Slot,به‌روزرسانی باتری Slot مربوط,Truck و Slot,B1:49,پیشنهادی
+API-MON-005,Atomic,api-test,Asset Monitoring,پذیرش مقدار صفر معتبر,ثبت صفر به‌عنوان مقدار واقعی,فیلد عددی,B1:50,پیشنهادی
+API-MON-006,Atomic,api-test,Asset Monitoring,حفظ مقدار فیلد غایب,فیلد غایب مقدار قبلی را پاک نکند,Payload ناقص,B1:51,پیشنهادی
+API-MON-007,Atomic,api-test,Asset Monitoring,رد داده قدیمی,داده قدیمی مقدار جاری را عقب نبرد,دو Timestamp,B1:52,پیشنهادی
+API-MON-008,Atomic,api-test,Asset Monitoring,رد GPS نامعتبر,مختصات نامعتبر جایگزین موقعیت معتبر نشود,GPS نامعتبر,B1:53,پیشنهادی
+API-MON-009,Atomic,api-test,Asset Monitoring,عدم ایجاد Service Read از nTrack,پیام nTrack وارد جریان Service Confirmation نشود,nTrack Payload,B1:54,اصلاح اصطلاح
+API-MON-010,Atomic,api-test,Asset Monitoring,محاسبه حداقل روزانه,مقایسه Daily Minimum با قرائت‌ها,قرائت‌های یک روز,B1:55,پیشنهادی
+API-MON-011,Atomic,api-test,Asset Monitoring,محاسبه حداکثر روزانه,مقایسه Daily Maximum با قرائت‌ها,قرائت‌های یک روز,B1:56,پیشنهادی
+API-MON-012,Atomic,api-test,Asset Monitoring,تعیین مرز روز Company,انتساب داده به روز درست با توجه به Timezone,Company Timezone,B1:59,پیشنهادی
+API-MON-013,Atomic,api-test,Asset Monitoring,پردازش داده دیررس در Aggregation,بررسی اثر داده دیررس روی Aggregation,نیازمند تعیین سیاست نهایی,B1:60,نیازمند تصمیم
+API-MON-014,Atomic,api-test,Asset Monitoring,افزایش یک‌باره شمارنده Equipment,جلوگیری از افزایش چندباره شمارنده در پردازش تکراری,تکمیل سرویس تکراری,B1:57,نیازمند تأیید مبنای شمارش
+API-MON-015,Atomic,api-test,Asset Monitoring,افزایش یک‌باره شمارنده Service Truck,جلوگیری از افزایش چندباره شمارنده کامیون,تکمیل سرویس تکراری,B1:58,نیازمند تأیید مبنای شمارش
+API-EVENT-001,Atomic,api-test,Event,ایجاد Event با عبور از Threshold,ایجاد Event هنگام عبور از آستانه,Threshold و Reading,B1:61,پیشنهادی
+API-EVENT-002,Atomic,api-test,Event,ایجاد Event با تغییر وضعیت,ایجاد Event هنگام State Change,وضعیت قبل و بعد,B1:62,پیشنهادی
+API-EVENT-003,Atomic,api-test,Event,بررسی مرز Event Rule,بررسی مقدار کمتر، برابر و بیشتر از Threshold,Comparator و Threshold,B1:63,نیازمند تعیین Expected Result
+API-EVENT-004,Atomic,api-test,Event,اعمال Company Settings بر Event,بررسی اثر تنظیمات Company بر Event,دو Company,B1:64,پیشنهادی
+API-ALERT-001,Atomic,api-test,Alert,پیوند Event به Alert,بررسی ارتباط Event و Alert,داده اولیه Event,B1:65,نیازمند شفاف‌سازی Fixture
+API-ALERT-002,Atomic,api-test,Alert,Acknowledge Alert,تأیید Alert توسط Company Admin,Company Admin و Alert,B1:66,پیشنهادی
+API-ALERT-003,Atomic,api-test,Alert,Resolve Alert,رفع Alert توسط Company Admin,Company Admin و Alert,B1:67,پیشنهادی
+API-NOTIF-001,Atomic,api-test,Notification,انتخاب گیرندگان واجد شرایط,انتخاب گیرندگان فعال و مرتبط,Recipient و تنظیمات,B1:68,پیشنهادی
+API-NOTIF-002,Atomic,api-test,Notification,ارسال یک‌باره در هر کانال,هر گیرنده در هر کانال فقط یک پیام دریافت کند,Recipient و Channel,B1:69,پیشنهادی
+API-NOTIF-003,Atomic,api-test,Notification,In-app Inbox,نمایش پیام در Inbox,گیرنده و پیام,B1:70,پیشنهادی
+API-NOTIF-004,Atomic,api-test,Notification,ثبت Email در Test Inbox,بررسی گیرنده و Subject و Body,Email Mock,B1:71,پیشنهادی
+API-NOTIF-005,Atomic,api-test,Notification,ثبت Dispatch موفق,ثبت وضعیت Dispatch موفق,Notification در انتظار,B1:72,پیشنهادی
+API-NOTIF-006,Atomic,api-test,Notification,Retry پس از خطای موقت,تلاش مجدد پس از خطای موقت,خطای موقت,B1:73,پیشنهادی
+API-NOTIF-007,Atomic,api-test,Notification,ثبت شکست دائمی Dispatch,ثبت شکست نهایی,خطای دائمی,B1:74,پیشنهادی
+API-DASH-001,Atomic,api-test,Dashboard,مقایسه KPI و Breakdown و Trend,بررسی سازگاری اعداد داشبورد,Expected Metrics,FE:59,پیشنهادی
+API-DASH-002,Atomic,api-test,Dashboard,تعداد سرویس‌های Company,مقایسه شمارنده با داده‌های Company,Company,"B1:75,79",پیشنهادی
+API-DASH-003,Atomic,api-test,Dashboard,Recent Service Confirmations,تطبیق فهرست اخیر با رکوردهای مورد انتظار,Company,"B1:76,80",پیشنهادی
+API-DASH-004,Atomic,api-test,Dashboard,تعداد Assetهای نیازمند رسیدگی,تطبیق شمارنده با Assetهای واجد شرایط,Company,"B1:77,81",پیشنهادی
+API-DASH-005,Atomic,api-test,Dashboard,شمارش Asset یکتا با چند Alert,چند Alert برای یک Asset نباید شمارش Asset را چند برابر کند,Asset و چند Alert,"B1:78,82",پیشنهادی
+API-DASH-006,Atomic,api-test,Dashboard,جداسازی داده Dashboard بین Companyها,عدم نشت داده بین دو Company,دو Company,B1:75-82,پیشنهادی
+API-AUTH-001,Atomic,api-test,Authorization,دسترسی Company Admin,بررسی دسترسی مجاز Company Admin,User و Company,"B2:51,QA:87",پیشنهادی
+API-AUTH-002,Atomic,api-test,Authorization,رد دسترسی به Company دیگر,جلوگیری از مشاهده یا تغییر داده شرکت دیگر,دو Company,QA:87,پیشنهادی
+API-AUTH-003,Atomic,api-test,Authorization,مسدودسازی Company Admin,بررسی اثر مسدودسازی توسط Neurofy Admin,دو نوع کاربر,QA:88,پیشنهادی
+API-AUTH-004,Atomic,api-test,Authorization,اعتبارسنجی ورودی Company Admin,رد ورودی نامعتبر و ثبت خطای Validation,Payload معتبر و نامعتبر,QA:90,پیشنهادی
+API-INTEGRATION-001,Atomic,api-test,Integration,ارتباط App و Directus,بررسی تبادل درخواست و پاسخ,App و Directus,QA:93,پیشنهادی
+API-INTEGRATION-002,Atomic,api-test,Integration,تبادل پیام WebSocket,بررسی ارسال و دریافت پیام از WebSocket,Message و Connection,OPS:96,پیشنهادی
+API-INTEGRATION-003,Atomic,api-test,Integration,تبادل پیام REST,بررسی ارسال و دریافت پیام از REST API,Request و Response,OPS:96,پیشنهادی
+API-INTEGRATION-004,Atomic,api-test,Git Integration,اعتبارسنجی Git Repository URL,بررسی صحت URL و دسترسی خواندن مخزن,Repository URL,OPS:97,پیشنهادی
+API-INTEGRATION-005,Atomic,api-test,Firmware Builder,دریافت Repository در Firmware Builder,بررسی دریافت مخزن توسط Firmware Builder,Repository و Build Request,OPS:97,پیشنهادی
+SCN-DEVICE-001,Scenario,api-scenario,Device Lifecycle,چرخه کامل عمر Device,ایجاد، رزرو، تخصیص، فعال‌سازی و غیرفعال‌سازی,API-DEVICE-001 تا 007,B1:1-6,پیشنهادی
+SCN-DEVICE-002,Scenario,api-scenario,Device Assignment,ایجاد Asset و تخصیص Device,ایجاد Asset، Device و تخصیص و بررسی پیوندها,API-ASSET-001 تا 004 و API-DEVICE-008,B1:15-18,پیشنهادی
+SCN-DEVICE-003,Scenario,api-scenario,Truck Setup,آماده‌سازی Service Truck,ایجاد Truck و Slot و تخصیص Device,API-ASSET-003 و API-DEVICE-009,"B1:17,19",پیشنهادی
+SCN-DEVICE-004,Scenario,api-scenario,Authorization,مرز دسترسی بین Companyها,ساخت دو Company و تلاش برای تخصیص غیرمجاز,API-DEVICE-012 و API-AUTH-002,"B1:22,QA:87",پیشنهادی
+SCN-FW-001,Scenario,api-scenario,Firmware,چرخه Firmware Build,درخواست Build، Callback و دریافت Artifact,API-FW-001 و API-FW-003,"B1:9,11",پیشنهادی
+SCN-FW-002,Scenario,api-scenario,Firmware,چرخه Firmware Configuration,درخواست Config و دریافت Callback,API-FW-002,B1:10,پیشنهادی
+SCN-FW-003,Scenario,api-scenario,Firmware,تاریخچه نصب Firmware,نصب چند نسخه و بررسی ترتیب تاریخچه,API-FW-004 و 005,B1:12,پیشنهادی
+SCN-FW-004,Scenario,api-scenario,Firmware,تاب‌آوری Firmware Callback,Callback تکراری و خارج از ترتیب,API-FW-006 تا 009,B1:13-14,پیشنهادی
+SCN-INGEST-001,Scenario,api-scenario,Device Ingestion,مسیر کامل MQTT Uplink,ارسال، دریافت، ثبت Log، شناسایی و Decode,API-INGEST-001 تا 004,B1:23-25,پیشنهادی
+SCN-INGEST-002,Scenario,api-scenario,Device Ingestion,مسیر کامل TTN Uplink,ارسال، دریافت، ثبت Log، شناسایی و Decode,API-INGEST-005 تا 008,B1:26-28,پیشنهادی
+SCN-INGEST-003,Scenario,api-scenario,Device Ingestion,پردازش Batch در MQTT,ارسال Batch و تطبیق تعداد ورودی و خروجی,API-INGEST-001 و 009,"B1:23,29",پیشنهادی
+SCN-INGEST-004,Scenario,api-scenario,Device Ingestion,پردازش Batch در TTN,ارسال Batch و تطبیق تعداد ورودی و خروجی,API-INGEST-005 و 010,"B1:26,30",پیشنهادی
+SCN-INGEST-005,Scenario,api-scenario,Device Ingestion,مدیریت پیام نامعتبر,آزمایش Payload بدقالب، Device ناشناس و پیام تکراری,API-INGEST-011 تا 013,B1:31-33,پیشنهادی
+SCN-INGEST-006,Scenario,api-scenario,Device Ingestion,خطای Decoder در مسیر واقعی,ایجاد خطا و بررسی ثبت آن,API-INGEST-014 و 015,B1:34,پیشنهادی
+SCN-SERVICE-001,Scenario,api-scenario,Service Confirmation,تأیید سرویس با nLink,آماده‌سازی Task، ارسال Read و بررسی Confirmation,API-SERVICE-001 و 004 تا 008,"B1:35,38-40",پیشنهادی
+SCN-SERVICE-002,Scenario,api-scenario,Service Confirmation,تأیید سرویس با bleBeacon,آماده‌سازی Task، ارسال Read و بررسی Confirmation,API-SERVICE-002 و 005 تا 008,"B1:36,38-40",پیشنهادی
+SCN-SERVICE-003,Scenario,api-scenario,Service Confirmation,ایجاد Extra Service,ارسال Read بدون Task واجد شرایط,API-SERVICE-003,B1:37,اصلاح اصطلاح
+SCN-SERVICE-004,Scenario,api-scenario,Service Confirmation,سرویس انجام‌شده با تأخیر در دریافت,زمان وقوع قبلی و زمان دریافت جدید,API-SERVICE-005 و 009,"QA:83,B1:42",پیشنهادی
+SCN-SERVICE-005,Scenario,api-scenario,Service Confirmation,عدم انجام سرویس و Missed شدن Task,عدم دریافت شاهد سرویس تا موعد مقرر,نیازمند Definition وضعیت Task,QA:84,پیشنهادی
+SCN-SERVICE-006,Scenario,api-scenario,Service Confirmation,تبدیل Missed به Delayed,Missed شدن Task و انجام سرویس در روز بعد,API-SERVICE-003 و 009,QA:83-84,پیشنهادی
+SCN-SERVICE-007,Scenario,api-scenario,Service Confirmation,حداکثر سرویس Trailer در بازه,ایجاد چند Task و بررسی سقف سرویس,API-SERVICE-010,QA:85,پیشنهادی
+SCN-SERVICE-008,Scenario,api-scenario,Service Confirmation,انتخاب Task از چند Task روزانه,ساخت چند Task و بررسی انتخاب Task درست,API-SERVICE-010,B1:43,پیشنهادی
+SCN-SERVICE-009,Scenario,api-scenario,Service Confirmation,جلوگیری از Confirmation تکراری,ارسال هم‌زمان و تکراری Read,API-SERVICE-011 و 012,B1:44-45,پیشنهادی
+SCN-SERVICE-010,Scenario,api-scenario,Routing,بازگرداندن مسیر واقعی Asset,جابجایی Asset و بررسی مسیر بازگشتی,نیازمند Definitionهای Routing,QA:86,نیازمند شفاف‌سازی
+SCN-MON-001,Scenario,api-scenario,Asset Monitoring,پایش Restroom Unit با nTrack,ارسال پیام و بررسی مقادیر و Last Received,API-MON-001 و 003,"B1:46,48",پیشنهادی
+SCN-MON-002,Scenario,api-scenario,Asset Monitoring,پایش Restroom Trailer با nTrack,ارسال پیام و بررسی مقادیر و Last Received,API-MON-002 و 003,B1:47-48,پیشنهادی
+SCN-MON-003,Scenario,api-scenario,Asset Monitoring,پایش باتری Truck Slot,ارسال پیام باتری و بررسی Slot هدف,API-MON-004,B1:49,پیشنهادی
+SCN-MON-004,Scenario,api-scenario,Asset Monitoring,اعتبارسنجی داده‌های مانیتورینگ,آزمایش صفر، فیلد غایب، داده قدیمی و GPS نامعتبر,API-MON-005 تا 008,B1:50-53,پیشنهادی
+SCN-MON-005,Scenario,api-scenario,Asset Monitoring,Aggregation روزانه,بررسی Min، Max و مرز روز Company,API-MON-010 تا 012,B1:55-59,پیشنهادی
+SCN-MON-006,Scenario,api-scenario,Asset Monitoring,داده دیررس در Aggregation,ثبت داده روز قبل و بررسی نتیجه نهایی,API-MON-013,B1:60,نیازمند تصمیم
+SCN-EVENT-001,Scenario,api-scenario,Event,ایجاد Event بر اساس Threshold,ثبت قرائت و بررسی عبور از آستانه,API-EVENT-001 و 003,"B1:61,63",پیشنهادی
+SCN-EVENT-002,Scenario,api-scenario,Event,ایجاد Event بر اساس State Change,تغییر وضعیت و بررسی Event,API-EVENT-002,B1:62,پیشنهادی
+SCN-EVENT-003,Scenario,api-scenario,Event,رفتار Event برای Companyهای مختلف,ورودی یکسان با Company Settings متفاوت,API-EVENT-004,B1:64,پیشنهادی
+SCN-ALERT-001,Scenario,api-scenario,Alert,چرخه Event تا Alert,ایجاد Event و بررسی Alert مرتبط,API-ALERT-001,B1:65,نیازمند شفاف‌سازی
+SCN-ALERT-002,Scenario,api-scenario,Alert,مدیریت Alert توسط Company Admin,ایجاد، Acknowledge و Resolve,API-ALERT-002 و 003,B1:66-67,پیشنهادی
+SCN-NOTIF-001,Scenario,api-scenario,Notification,چرخه کامل Notification,انتخاب گیرنده، Dispatch، ثبت کانال و Inbox,API-NOTIF-001 تا 005,B1:68-72,پیشنهادی
+SCN-NOTIF-002,Scenario,api-scenario,Notification,Retry موفق Notification,خطای موقت، Retry و تحویل یک‌باره,API-NOTIF-006,B1:73,پیشنهادی
+SCN-NOTIF-003,Scenario,api-scenario,Notification,شکست دائمی Notification,تکرار خطا تا پایان Retry و ثبت شکست,API-NOTIF-007,B1:74,پیشنهادی
+SCN-DASH-001,Scenario,api-scenario,Dashboard,اعتبارسنجی کامل Dashboard,بررسی شمارنده‌ها، Confirmationها و Assetهای نیازمند رسیدگی,API-DASH-002 تا 005,B1:75-78,پیشنهادی
+SCN-DASH-002,Scenario,api-scenario,Dashboard,مقایسه Dashboard دو Company,بررسی جداسازی داده دو شرکت,API-DASH-006 و SCN-DASH-001,B1:75-82,پیشنهادی
+SCN-AUTH-001,Scenario,api-scenario,Authorization,تست دسترسی Company Admin,تست مجوزهای مجاز و غیرمجاز,API-AUTH-001 و 002,QA:87,پیشنهادی
+SCN-AUTH-002,Scenario,api-scenario,Authorization,مسدودسازی Company Admin,مسدودسازی و بررسی رد دسترسی,API-AUTH-003,QA:88,پیشنهادی
+SCN-NOTIF-004,Scenario,api-scenario,Notification,اعتبارسنجی همه Notificationها,بررسی Notificationها و کانال‌های ارسال,API-NOTIFها,QA:89,پیشنهادی
+SCN-DASH-003,Scenario,api-scenario,Analytics,اعتبارسنجی آمار کل سیستم,مقایسه شاخص‌های آماری با داده‌های مبنا,API-DASHها,QA:91,پیشنهادی
+SCN-OPS-001,Scenario,api-scenario,Resilience,بازیابی MQTT پس از Restart,بررسی حفظ ثبت Device و وضعیت سامانه پس از Restart,Adapter به MQTT Simulator موجود,OPS:95,پیشنهادی
+SCN-OPS-002,Scenario,api-scenario,Integration,تست ارتباط App و Backend,تبادل پیام REST و WebSocket,API-INTEGRATION-001 تا 003,"QA:93,OPS:96",پیشنهادی
+SCN-OPS-003,Scenario,api-scenario,Firmware Builder,دریافت Repository و اجرای Build,اعتبارسنجی URL و دریافت مخزن,API-INTEGRATION-004 و 005,OPS:97,پیشنهادی
+SCN-OPS-004,Scenario,api-scenario,Third-Party Flow,رفتار هنگام قطع سرویس بیرونی,جایگزینی وابستگی بیرونی و بررسی ادامه یا توقف فرایند,Third-Party Flow Definitions,B2:25,پیشنهادی
+SCN-OPS-005,Scenario,api-scenario,Third-Party Flow,Retry وابستگی بیرونی,ایجاد خطای موقت و بررسی تلاش مجدد,Third-Party Flow Definitions,B2:26,پیشنهادی
+SCN-JOB-001,Scenario,api-scenario,Daily Jobs,اجرای Daily Sync مربوط به Service Task,اجرای Sync و بررسی Taskهای ایجاد یا به‌روزشده,B1:41,پیشنهادی,
+SCN-JOB-002,Scenario,api-scenario,Daily Jobs,اجرای فوری Jobهای Third-Party Flow,اجرای فوری Jobهای وابستگی بیرونی,Third-Party Flow,B2:12,دامنه محدود شود
+SIM-001,Operational,device-simulation,Device Data,ارسال دستی پیام Device,ارسال یک پیام با Asset و Device مشخص,External MQTT Simulator API,B2:1,پیشنهادی
+SIM-002,Operational,device-simulation,Device Data,ارسال Batch پیام,ارسال گروهی پیام به تعداد مشخص,External MQTT Simulator API,B2:2,پیشنهادی
+SIM-003,Operational,device-simulation,Data Generation,مقدار دستی Payload,ساخت Payload با مقادیر دستی,B2:3,پیشنهادی,
+SIM-004,Operational,device-simulation,Data Generation,مقدار تصادفی Payload,ساخت داده تصادفی در محدوده مجاز,"B2:3,7",پیشنهادی,
+SIM-005,Operational,device-simulation,Execution,اجرای خودکار Simulation,ارسال دوره‌ای تا توقف یا پایان مدت,B2:4-5,پیشنهادی,
+SIM-006,Operational,device-simulation,Execution,کنترل اجرای Simulation,شروع، Pause، Resume و Stop,B2:6,پیشنهادی,
+SIM-007,Operational,device-simulation,Data Generation,تولید داده هوشمند,تولید داده منطقی و پیوسته مانند کاهش باتری و حرکت,B2:8,اولویت بعدی,
+SIM-008,Operational,device-simulation,Device Data,شبیه‌سازی nTrack,تولید پیام‌های Asset Monitoring,B2:9,پیشنهادی,
+SIM-009,Operational,device-simulation,Service Read,شبیه‌سازی nLink Service Read,تولید Service Read از nLink,B2:9,پیشنهادی,
+SIM-010,Operational,device-simulation,Service Read,شبیه‌سازی bleBeacon Service Read,تولید Service Read از bleBeacon,B2:9,پیشنهادی,
+SIM-011,Operational,device-simulation,Truck,شبیه‌سازی حرکت کامیون,حرکت کامیون روی مسیر تعریف‌شده,B2:10,پیشنهادی,
+SIM-012,Operational,device-simulation,Truck,شبیه‌سازی Scan کامیون,تولید Service Read در نقاط مسیر,B2:10,پیشنهادی,
+SETUP-001,Setup,test-data,Test Environment,ساخت Company آزمایشی,ساخت Company با تنظیمات مشخص,B2:13,پیشنهادی جدید,
+SETUP-002,Setup,test-data,Test Environment,ساخت Assetهای آزمایشی,ساخت Assetهای موردنیاز تست,B2:13,پیشنهادی جدید,
+SETUP-003,Setup,test-data,Test Environment,ساخت Deviceهای آزمایشی,ساخت Deviceهای موردنیاز تست,B2:13,پیشنهادی جدید,
+SETUP-004,Setup,test-data,Test Environment,پاک‌سازی داده‌های تست,پاک‌سازی داده‌های ایجادشده توسط Setup,B2:13,پیشنهادی جدید,
+SETUP-005,Setup,test-data,Event and Alert,آماده‌سازی داده Event و Alert,ساخت داده اولیه برای تست ارتباط Event و Alert,B1:65,پیشنهادی جدید,
+MOCK-001,Operational,mock,Notification,Email Test Inbox,دریافت و نمایش Email بدون ارسال واقعی,"B2:15,B1:71",پیشنهادی,
+MOCK-002,Operational,mock,Notification,SMS Test Inbox,دریافت و نمایش SMS بدون ارسال واقعی,B2:16,پیشنهادی,
+MOCK-003,Operational,mock,Webhook,Test Webhook Receiver,دریافت Webhook خروجی در مقصد آزمایشی,B2:17,پیشنهادی,
+MOCK-004,Operational,mock,External Dependency,Mock پاسخ سرویس,تعریف پاسخ موفق، خطا، Timeout یا تأخیر,B2:18-19,انتقال به Third-Party Flow در صورت بیرونی بودن,
+MOCK-005,Operational,mock,External Dependency,فعال‌سازی Mock,انتخاب Mock یا مسیر واقعی برای سرویس,B2:20,نیازمند تفکیک داخلی/بیرونی,
+MOCK-006,Operational,mock,External Dependency,مشاهده پیام‌های Mock,فهرست و جستجوی پیام‌های دریافتی,B2:21,پیشنهادی,
+MOCK-007,Operational,mock,External Dependency,پاک‌سازی پیام‌های Mock,پاک‌سازی پیام‌های ذخیره‌شده,B2:21,پیشنهادی,
+MOCK-008,Operational,mock,Notification,شبیه‌سازی خطای موقت کانال,ایجاد خطای موقت برای تست Retry,B1:73,پیشنهادی,
+MOCK-009,Operational,mock,Notification,شبیه‌سازی خطای دائمی کانال,ایجاد خطای دائمی برای بررسی شکست Dispatch,B1:74,پیشنهادی,
+HEALTH-001,Operational,system-health,Device Health,وضعیت Device Lifecycle,نمایش و ارزیابی وضعیت Lifecycle,B1:6,پیشنهادی,
+HEALTH-002,Operational,system-health,Device Health,وضعیت Device Health,نمایش سلامت دستگاه مستقل از Lifecycle,B1:7,پیشنهادی,
+HEALTH-003,Operational,system-health,Broker Health,وضعیت Broker,بررسی اتصال و قطع اتصال Broker,B1:8,پیشنهادی,
+HEALTH-004,Operational,system-health,Asset Health,سلامت Assetها,شناسایی Asset ناقص یا فاقد تنظیمات,B2:29,پیشنهادی,
+HEALTH-005,Operational,system-health,Device Health,سلامت Deviceها,شناسایی Device ثبت‌نشده یا Offline,B2:30,پیشنهادی,
+HEALTH-006,Operational,system-health,Truck Health,سلامت کامیون‌ها,شناسایی کامیون فاقد Device یا موقعیت,B2:31,پیشنهادی,
+HEALTH-007,Operational,system-health,Queue Health,سلامت Queueها,شناسایی پیام‌های گیرکرده یا خطادار,B2:32,پیشنهادی,
+HEALTH-008,Operational,system-health,Job Health,سلامت Jobهای روزانه,شناسایی Jobهای اجرا‌نشده,B2:33,پیشنهادی,
+HEALTH-009,Operational,system-health,Server Health,سلامت Server,نمایش وضعیت و سرعت Server,B2:34,پیشنهادی,
+HEALTH-010,Operational,system-health,Deployment,نسخه و Commit محیط,نمایش Version و Commit مستقرشده,FE:61,پیشنهادی,
+HEALTH-011,Operational,system-health,Notification,وضعیت Notification Dispatch,نمایش وضعیت پردازش Notification,B1:72,پیشنهادی,
+HEALTH-012,Operational,system-health,Automation,اجرای دوره‌ای Health Check,اجرای خودکار بررسی سلامت,B2:36,پیشنهادی,
+HEALTH-013,Operational,system-health,Overview,خلاصه سلامت کل سیستم,تجمیع وضعیت اجزای اصلی,B2:28,پیشنهادی,
+TS-001,Operational,troubleshooting,Device Ingestion,ردیابی کامل پیام,نمایش مراحل طی‌شده توسط پیام و محل توقف,B2:37,پیشنهادی,
+TS-002,Operational,troubleshooting,Device,عیب‌یابی عدم دریافت داده Device,تشخیص علت نرسیدن یا ثبت‌نشدن داده,B2:38,پیشنهادی,
+TS-003,Operational,troubleshooting,Truck,عیب‌یابی موقعیت و Scan کامیون,تشخیص علت ثبت‌نشدن موقعیت یا Scan,B2:39,پیشنهادی,
+TS-004,Operational,troubleshooting,Service Confirmation,عیب‌یابی تأیید سرویس,بررسی علت تأیید نشدن یا Missed شدن Task,B2:40,پیشنهادی,
+TS-005,Operational,troubleshooting,Notification,عیب‌یابی Notification,بررسی علت نرسیدن Notification یا Email,B2:41,پیشنهادی,
+TS-006,Operational,troubleshooting,Routing,عیب‌یابی Routing,بررسی علت ساخته‌نشدن مسیر روزانه,B2:42,پیشنهادی,
+TS-007,Operational,troubleshooting,Alert,عیب‌یابی Alert,بررسی علت ایجاد نشدن Alert,B2:43,پیشنهادی,
+TS-008,Operational,troubleshooting,Device Ingestion,پیش‌نمایش Decoder,نمایش نتیجه Decode بدون ثبت در Entity,B2:45,پیشنهادی,
+TS-009,Operational,troubleshooting,Audit,تاریخچه تغییرات,نمایش چه چیزی، چه زمانی و توسط چه کسی تغییر کرده,B2:46,پیشنهادی,
+TS-010,Operational,troubleshooting,General,گزارش باید باشد/هست/کمبود,نمایش اختلاف وضعیت مورد انتظار و واقعی با علت ساده,B2:44,پیشنهادی,
+API-OPS-001,Atomic,api-test,Simulator Integration,ایجاد Device در MQTT Simulator,ایجاد Device آزمایشی در سرویس Simulator موجود,API سرویس Simulator,OPS:94,پیشنهادی
+API-OPS-002,Atomic,api-test,Simulator Integration,فهرست Deviceهای MQTT Simulator,دریافت فهرست Deviceهای ثبت‌شده,API سرویس Simulator,OPS:94,پیشنهادی
+API-OPS-003,Atomic,api-test,Simulator Integration,حذف Device از MQTT Simulator,حذف Device آزمایشی و بررسی نتیجه,API سرویس Simulator,OPS:94,پیشنهادی
+API-OPS-004,Atomic,api-test,Resilience,حفظ ثبت Device پس از Restart,بررسی عدم نیاز به Register مجدد پس از Restart,Simulator و محیط دریافت,OPS:95,پیشنهادی
+API-OPS-005,Atomic,api-test,Integration,تبادل پیام WebSocket,بررسی پروتکل WebSocket,Backend,OPS:96,پیشنهادی
+API-OPS-006,Atomic,api-test,Integration,تبادل پیام REST,بررسی پروتکل REST,Backend,OPS:96,پیشنهادی
+API-OPS-007,Atomic,api-test,Git Integration,اعتبارسنجی Repository URL,بررسی صحت آدرس مخزن Git,Repository,OPS:97,پیشنهادی
+API-OPS-008,Atomic,api-test,Firmware Builder,دریافت Repository,بررسی دریافت مخزن در Firmware Builder,Repository و Builder,OPS:97,پیشنهادی
+SCN-SIM-001,Scenario,api-scenario,Device Simulation,سناریوی سرویس انجام‌شده,تولید Service Read معتبر و بررسی تکمیل Task,SIM-009 یا SIM-010,B2:11,پیشنهادی
+SCN-SIM-002,Scenario,api-scenario,Device Simulation,سناریوی Missed Service,عدم دریافت تأیید تا زمان Missed شدن Task,Setup و Service Task,"B2:11,QA:84",پیشنهادی
+SCN-SIM-003,Scenario,api-scenario,Device Simulation,سناریوی Delayed Service,Missed شدن و سپس Extra Service و ارتباط با Task قبلی,SCN-SIM-002 و API-SERVICE-003,"B2:11,QA:83-84",پیشنهادی
+SCN-SIM-004,Scenario,api-scenario,Device Simulation,سناریوی Extra Service,ایجاد سرویس بدون Task واجد شرایط,API-SERVICE-003,B2:11,پیشنهادی
+SCN-SIM-005,Scenario,api-scenario,Device Simulation,سناریوی Low Battery,تولید داده باتری پایین و بررسی Monitoring و Event,SIM-008,B2:11,پیشنهادی
+SCN-SIM-006,Scenario,api-scenario,Device Simulation,سناریوی Device Offline,قطع ارسال داده و بررسی Health,SIM-008,B2:11,پیشنهادی
+CAP-001,Product Capability,-,API Testing,فهرست APIها,نمایش APIهای قابل تست در nTest,API Catalog,B2:47,قابلیت محصول
+CAP-002,Product Capability,-,API Testing,ساخت و ارسال درخواست,انتخاب API و پرکردن ورودی‌ها و ارسال,B2:48,قابلیت محصول,
+CAP-003,Product Capability,-,API Testing,ذخیره تست,ذخیره درخواست با نتیجه مورد انتظار,B2:49,قابلیت محصول,
+CAP-004,Product Capability,-,API Testing,مقایسه خودکار نتیجه,مقایسه پاسخ واقعی با Expected Result,B2:50,قابلیت محصول,
+CAP-005,Product Capability,-,API Testing,اجرای تست با هویت‌های مختلف,اجرای تست با حساب‌ها و دسترسی‌های مختلف,B2:51,قابلیت محصول,
+CAP-006,Product Capability,-,API Testing,تست قوانین سیستم,اجرای تست قواعد کسب‌وکار مانند جلوگیری از دو برنامه فعال روی Asset,B2:52,قابلیت محصول,
+CAP-007,Product Capability,-,API Testing,اجرای Flowها,اجرای Flow و بررسی نتیجه,B2:53,قابلیت محصول,
+CAP-008,Product Capability,-,Execution,اجرای گروهی,اجرای مجموعه‌ای از تست‌ها,B2:54,قابلیت محصول,
+CAP-009,Product Capability,-,Reporting,گزارش و مقایسه اجراها,نمایش Pass/Fail و مقایسه با اجرای قبلی,B2:55,قابلیت محصول,
+CAP-010,Product Capability,-,Performance,گزارش زمان پاسخ,شناسایی APIهای کند,B2:56,قابلیت محصول,
+CAP-011,Product Capability,-,Definitions,مشاهده فایل‌های Definition,نمایش فایل‌های Git بدون ویرایش در nTest,تصمیم معماری,قابلیت محصول,
+CAP-012,Product Capability,-,Device Simulator,نمایش نقشه زنده,نمایش حرکت کامیون و موقعیت Asset حین اجرا,B2:14,قابلیت محصول,
+CAP-013,Product Capability,-,System Health,نمای کلی سلامت,نمایش تعداد موارد سالم و ناقص,B2:28,قابلیت محصول,
+CAP-014,Product Capability,-,System Health,رفتن به جزئیات Health,نمایش موارد مشکل‌دار و لینک به عیب‌یاب,B2:35,قابلیت محصول,
+CAP-015,Product Capability,-,Third-Party Flow,فهرست سرویس‌های بیرونی,نمایش سرویس‌های متصل و وضعیت آن‌ها,B2:22,قابلیت محصول,
+CAP-016,Product Capability,-,Third-Party Flow,تست اتصال سرویس بیرونی,بررسی دسترسی و اعتبار Token,B2:23,قابلیت محصول,
+CAP-017,Product Capability,-,Third-Party Flow,لاگ درخواست و پاسخ,نمایش Request و Response و زمان اجرا,B2:24,قابلیت محصول,
+CAP-018,Product Capability,-,Third-Party Flow,تست قطعی سرویس بیرونی,بررسی رفتار سیستم هنگام قطع سرویس,B2:25,قابلیت محصول,
+CAP-019,Product Capability,-,Third-Party Flow,تست Retry سرویس بیرونی,بررسی تلاش مجدد پس از خطا,B2:26,قابلیت محصول,
+CAP-020,Product Capability,-,Third-Party Flow,گزارش خطاهای سرویس بیرونی,نمایش تعداد موفق و ناموفق,B2:27,قابلیت محصول,
+CAP-021,Product Capability,-,Troubleshooting,رابط عیب‌یابی,اجرای بررسی‌ها و نمایش نتایج,B2:37-46,قابلیت محصول,
+CAP-022,Product Capability,-,Frontend Testing,تست Responsive,بررسی صفحه‌ها در موبایل، تبلت و دسکتاپ,External UI Runner,FE:63,خارج از Definitionهای فعلی
+CAP-023,Product Capability,-,Frontend Testing,Frontend Unit Tests,تست Jest برای فیلتر، Mapper و Pagination,Frontend Test Pipeline,FE:65,خارج از Definitionهای فعلی
+CAP-024,Product Capability,-,Frontend Testing,رفتار UI در خطا و کندی,بررسی رفتار صفحه در Error و Loading و Empty State,UI Test,FE:64,نیازمند نوع UI Test در آینده
+CAP-025,Product Capability,-,Frontend Testing,Smoke Test بعد از Deploy,بازکردن صفحات و بررسی خطاهای Console و API,Browser Automation,FE:62,نیازمند تصمیم نوع اجرا
+CAP-026,Product Capability,-,Frontend Testing,نمایش Mock Data در Front,نمایش داده Mock وقتی API آماده نیست,Mock Front,FE:57,قابلیت Front
+CAP-027,Product Capability,-,API Testing,تست فیلتر تاریخ,اجرای This Month و Last Month و 7d و 30d و نمایش Payload,API Test و UI,FE:60,قابلیت محصول
+CAP-028,Product Capability,-,API Testing,چک قرارداد API,مقایسه پاسخ با فیلدهای موردنیاز Front,API Contract Test,FE:58,قابلیت محصول
+CAP-029,Product Capability,-,Analytics,مقایسه اعداد داشبورد,مقایسه KPI و Breakdown و Trend,API-DASH-001,FE:59,قابلیت محصول
+CAP-030,Product Capability,-,Environment,نمایش نسخه محیط,نمایش Version و Commit در Develop و Demo و Production,HEALTH-010,قابلیت محصول,
